@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/RonG305/auth-service/internal/platform/config"
+	"github.com/RonG305/auth-service/internal/platform/errs"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -136,9 +137,9 @@ func WithTx(ctx context.Context, pool *pgxpool.Pool, fn func(tx pgx.Tx) error) e
 
 // Errors Mapping
 var (
-	ErrNotFound   = errors.New("Record not found")
-	ErrConflict = errors.New("Record already exist")
-	ErrInvalid    = errors.New("Value violates database rule")
+	ErrNotFound   = errs.NotFound
+	ErrConflict = errs.Conflict
+	ErrInvalid    = errs.Invalid
 	ErrReference  = errors.New("Referenced record does not exist")
 )
 
